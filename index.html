@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noble Fit | Premium Men's Clothing Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement-bar">
+    🚚 Free Delivery Across India &nbsp;|&nbsp; Shop the Luxury Collection Now
+</div>
+
+<header class="main-header">
+    <div class="header-container">
+        <div class="logo"><a href="#"><img src="noble-fit-logo.png" alt="Noble Fit"></a></div>
+        <nav class="nav-links" id="navLinks">
+            <a href="#" class="active" data-filter="home">Home</a>
+            <a href="#shop" data-filter="all">Shop</a>
+            <a href="#new" data-filter="new">New Arrivals</a>
+            <a href="#tshirts" data-filter="tshirts">T-Shirts</a>
+            <a href="#shirts" data-filter="shirts">Shirts</a>
+            <a href="#denims" data-filter="denims">Denims</a>
+            <a href="#about" data-filter="home">About Us</a>
+            <a href="#contact" data-filter="home">Contact Us</a>
+        </nav>
+        <div class="header-actions">
+            <i class="fas fa-search" id="searchBtn"></i>
+            <i class="fas fa-moon" id="themeBtn"></i>
+            <div class="wishlist-icon">
+                <i class="fas fa-heart" id="wishlistBtn"></i>
+                <span class="badge" id="wishlistCount">0</span>
+            </div>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-bag" id="cartBtn"></i>
+                <span class="badge" id="cartCount">0</span>
+            </div>
+            <i class="fas fa-bars" id="menuBtn"></i>
+        </div>
+    </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+        <input type="text" placeholder="Search premium collection...">
+        <i class="fas fa-times" id="closeSearch"></i>
+    </div>
+</div>
+
+<div id="sizePopup" class="size-popup">
+    <div class="popup-box">
+
+        <div class="popup-image-side">
+            <img id="popupThumb" src="" alt="Product Preview">
+        </div>
+
+        <div class="popup-content-side">
+
+            <button class="popup-close-btn" onclick="closeSizePopup()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="popup-product-meta">
+                <p class="popup-brand">Noble Fit</p>
+                <h3 id="popupProductName">Product Name</h3>
+                <div class="popup-price-row">
+                    <span class="popup-curr-price" id="popupCurrPrice">₹0</span>
+                    <span class="popup-orig-price" id="popupOrigPrice">₹0</span>
+                    <span class="popup-disc-pill" id="popupDisc">0% OFF</span>
+                </div>
+            </div>
+
+            <div class="popup-hr"></div>
+
+            <div class="popup-size-section">
+                <div class="popup-label-row">
+                    <span class="popup-label">Select Size <span class="popup-req">*</span></span>
+                    <span class="popup-hint">Choose one to continue</span>
+                </div>
+                <div class="popup-size-grid" id="popupSizeGrid">
+                    <button class="sz-btn" data-size="S">S</button>
+                    <button class="sz-btn" data-size="M">M</button>
+                    <button class="sz-btn" data-size="L">L</button>
+                    <button class="sz-btn" data-size="XL">XL</button>
+                    <button class="sz-btn" data-size="XXL">XXL</button>
+                </div>
+                <div class="popup-size-err" id="popupSizeErr">
+                    <i class="fas fa-exclamation-triangle"></i> Please select a size first
+                </div>
+            </div>
+
+            <div class="popup-qty-total-row">
+                <div class="popup-qty-block">
+                    <span class="popup-label">Quantity</span>
+                    <div class="popup-qty-ctrl">
+                        <button id="popupDecreaseQty">−</button>
+                        <span id="popupQtyNum">1</span>
+                        <button id="popupIncreaseQty">+</button>
+                    </div>
+                </div>
+                <div class="popup-total-block">
+                    <span class="popup-total-label">Total</span>
+                    <span class="popup-total-amt" id="popupTotal">₹0</span>
+                </div>
+            </div>
+
+            <div class="popup-actions">
+                <button class="popup-btn-cart" id="popupCartBtn">
+                    <i class="fas fa-shopping-bag"></i> Add to Cart
+                </button>
+                <button class="popup-btn-buy" id="popupBuyBtn">
+                    <i class="fas fa-bolt"></i> Buy Now
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="sidebar" id="cartSidebar">
+    <div class="sidebar-header">
+        <h3><i class="fas fa-shopping-bag"></i> Your Bag</h3>
+        <i class="fas fa-times" id="closeCart"></i>
+    </div>
+    <div class="sidebar-content" id="cartItems">
+        <div class="cart-empty-state">
+            <i class="fas fa-shopping-bag"></i>
+            <p>Your bag is empty</p>
+            <span>Add products to get started</span>
+        </div>
+    </div>
+    <div class="sidebar-footer">
+        <div class="sidebar-grand-total">
+            <span>Grand Total</span>
+            <span id="cartGrandTotal">₹0</span>
+        </div>
+        <p class="sidebar-free-ship"><i class="fas fa-truck"></i> Free Delivery Included</p>
+        <button class="btn btn-gold btn-block" onclick="openCheckout()">
+            Proceed to Checkout
+        </button>
+    </div>
+</div>
+
+<div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-modal">
+        <div class="checkout-header">
+            <h3><i class="fas fa-shopping-bag"></i> Complete Your Order</h3>
+            <i class="fas fa-times" id="closeCheckout"></i>
+        </div>
+        <div id="checkoutSummary"></div>
+        <div class="checkout-form">
+            <h4><i class="fas fa-map-marker-alt"></i> Delivery Details</h4>
+            <input type="text"   id="co-name"     placeholder="Full Name *">
+            <input type="tel"    id="co-mobile"   placeholder="Mobile Number *" maxlength="10">
+            <textarea            id="co-address" placeholder="Full Address *" rows="3"></textarea>
+            <input type="text"   id="co-pincode" placeholder="Pin Code *" maxlength="6">
+            <button class="btn btn-gold btn-block" id="placeOrderBtn" onclick="placeOrder()">
+                <i class="fas fa-check-circle"></i> Place Order
+            </button>
+            <p class="checkout-note"><i class="fas fa-lock"></i> 100% Secure. We'll contact you to confirm.</p>
+        </div>
+    </div>
+</div>
+
+<section class="hero-section">
+    <a href="#shop" class="hero-banner-link" aria-label="Shop the Noble Fit collection">
+        <img src="noble-fit-banner.jpg" alt="Noble Fit - Elegance in Every Thread. Premium Menswear." class="hero-banner-img">
+        <div class="hero-scroll-cue"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+    </a>
+    <div class="hero-buttons hero-buttons-mobile">
+        <a href="#shop" class="btn btn-gold">Shop Now</a>
+        <a href="#categories" class="btn btn-outline">Explore Collection</a>
+    </div>
+</section>
+
+<section class="categories" id="categories">
+    <div class="section-title">
+        <span class="eyebrow">Shop By Category</span>
+        <h2>Curated Collections</h2>
+        <p>Discover the latest premium trends tailored for you</p>
+        <div class="measure-rule"></div>
+    </div>
+    <div class="category-grid">
+        <a href="#shop" class="category-card" style="background-image:url('https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Linen_Pants_h6ujyz');">
+            <div class="category-card-inner">
+                <span class="cat-eyebrow">Bottoms</span>
+                <h3>Premium Linen Pants</h3>
+                <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        <a href="#tshirts" class="category-card" style="background-image:url('https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/T-Shirt_uf3crf');">
+            <div class="category-card-inner">
+                <span class="cat-eyebrow">Casual Wear</span>
+                <h3>Polo T-Shirts</h3>
+                <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        <a href="#denims" class="category-card" style="background-image:url('https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Denim_Jeans_ax3knb');">
+            <div class="category-card-inner">
+                <span class="cat-eyebrow">Bottoms</span>
+                <h3>Denim Jeans</h3>
+                <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+        <a href="#shirts" class="category-card" style="background-image:url('https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Striped_Shirt_a8zpf6');">
+            <div class="category-card-inner">
+                <span class="cat-eyebrow">Formal</span>
+                <h3>Premium Shirts</h3>
+                <span class="cat-link">Shop Now <i class="fas fa-arrow-right"></i></span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section class="shop" id="shop">
+    <div class="section-title">
+        <span class="eyebrow" id="shopEyebrow">Handpicked For You</span>
+        <h2 id="shopHeading">Featured Products</h2>
+        <p id="shopSubtext">Experience true craftsmanship and premium fabrics</p>
+        <div class="measure-rule"></div>
+    </div>
+    <div class="category-chips" id="categoryChips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="new">New Arrivals</button>
+        <button class="chip" data-filter="tshirts">T-Shirts</button>
+        <button class="chip" data-filter="shirts">Shirts</button>
+        <button class="chip" data-filter="denims">Denims</button>
+    </div>
+    <div class="product-grid" id="productGrid">
+
+        <div class="product-card" data-category="tshirts">
+            <div class="badge-discount">-20%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/T-Shirt_uf3crf" alt="Premium White Polo T-Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(128)</span></div>
+                <h3>Premium White  Polo T-Shirt</h3>
+                <div class="price"><span class="curr-price">₹800</span><span class="orig-price">₹1,000</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark"  onclick="openPopup('Premium White Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/T-Shirt_uf3crf',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold"  onclick="openPopup('Premium  White Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/T-Shirt_uf3crf',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+  <div class="product-card" data-category="tshirts">
+            <div class="badge-discount">-20%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/images_hfif7a" alt="Premium Dark Green Polo T-Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(128)</span></div>
+                <h3> Premium  Dark Green Polo T-Shirt</h3>
+                <div class="price"><span class="curr-price">₹800</span><span class="orig-price">₹1,000</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark"  onclick="openPopup('Premium Dark Green Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/images_hfif7a',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold"  onclick="openPopup('Premium Dark Green Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/images_hfif7a',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+  <div class="product-card" data-category="tshirts">
+            <div class="badge-discount">-20%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Polo_T-Shirt_jsuzgj" alt="Premium Navy Blue Polo T-Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(128)</span></div>
+                <h3> Premium   Navy Blue Polo T-Shirt</h3>
+                <div class="price"><span class="curr-price">₹800</span><span class="orig-price">₹1,000</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark"  onclick="openPopup('Premium Navy Blue Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Polo_T-Shirt_jsuzgj',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold"  onclick="openPopup('Premium Navy Blue Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Polo_T-Shirt_jsuzgj',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+  <div class="product-card" data-category="tshirts" data-new="true">
+            <div class="badge-discount">-20%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Olive_Green_Polo_T-Shirt_msgjza" alt="Premium Olive Green Polo T-Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(128)</span></div>
+                <h3> Premium Olive Green Polo T-Shirt</h3>
+                <div class="price"><span class="curr-price">₹800</span><span class="orig-price">₹1,000</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark"  onclick="openPopup('Premium Olive Green Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Olive_Green_Polo_T-Shirt_msgjza',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold"  onclick="openPopup('Premium Olive Green Polo T-Shirt',800,1000,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Olive_Green_Polo_T-Shirt_msgjza',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+ <div class="product-card" data-category="shirts">
+            <div class="badge-discount">-16%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Striped_Shirt_a8zpf6" alt="Premium Red and White Striped Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(140)</span></div>
+                <h3> Premium Red and White Striped Shirt</h3>
+                <div class="price"><span class="curr-price">₹999</span><span class="orig-price">₹1,200</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Premium Red and White Striped Shirt',999,1200,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Striped_Shirt_a8zpf6',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Premium Red and White Striped Shirt',999,1200,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Striped_Shirt_a8zpf6',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+         <div class="product-card" data-category="shirts">
+            <div class="badge-discount">-10%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Blue_Striped_Panel_Casual_Shirt_icbqb9" alt=" Premium Blue Striped Panel Casual Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(140)</span></div>
+                <h3>  Premium Blue Striped Panel Casual Shirt </h3>
+                <div class="price"><span class="curr-price">₹1,170</span><span class="orig-price">₹1,300</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Premium Blue Striped Panel Casual Shirt',1170,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Blue_Striped_Panel_Casual_Shirt_icbqb9',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Premium Blue Striped Panel Casual Shirt',1170,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Blue_Striped_Panel_Casual_Shirt_icbqb9',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+ <div class="product-card" data-category="shirts" data-new="true">
+            <div class="badge-discount">-15%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Striped_Band_collar_Shirt_gf2mqw" alt="Premium Navy Blue Striped Band Collar Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(140)</span></div>
+                <h3> Premium Navy Blue Striped  Band Collar Shirt</h3>
+                <div class="price"><span class="curr-price">₹1,020</span><span class="orig-price">₹1,200</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup(' Premium Navy Blue Striped Band Collar Shirt',1020,1200,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Striped_Band_collar_Shirt_gf2mqw',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup(' Premium Navy Blue Striped Band Collar Shirt ',1020,1200,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Navy_Blue_Striped_Band_collar_Shirt_gf2mqw',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+ <div class="product-card" data-category="shirts">
+            <div class="badge-discount">-14%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Sky_Blue_Striped_Casual_Shirt_o8kjdj" alt="Premium Sky Blue Striped Casual Shirt">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><span>(140)</span></div>
+                <h3> Premium  Sky Blue Striped Casual Shirt </h3>
+                <div class="price"><span class="curr-price">₹1,118</span><span class="orig-price">₹1,300</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup(' Premium  Sky Blue Striped Casual Shirt',1118,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Sky_Blue_Striped_Casual_Shirt_o8kjdj',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup(' Premium  Sky Blue Striped Casual Shirt ',1118,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Sky_Blue_Striped_Casual_Shirt_o8kjdj',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="pants">
+            <div class="badge-discount">-15%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Linen_Pants_h6ujyz" alt="Premium Linen Pants">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(84)</span></div>
+                <h3>Premium Linen Pants</h3>
+                <div class="price"><span class="curr-price">₹1,105</span><span class="orig-price">₹1,300</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Premium Linen Pants',1105,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Linen_Pants_h6ujyz',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Premium Linen Pants',1105,1300,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Linen_Pants_h6ujyz',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="denims">
+            <div class="badge-discount">-5%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Denim_Jeans_ax3knb" alt="Premium Denim Jeans">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(95)</span></div>
+                <h3>Premium Denim Jeans</h3>
+                <div class="price"><span class="curr-price">₹1,520</span><span class="orig-price">₹1,600</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Premium Denim Jeans',1520,1600,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Denim_Jeans_ax3knb',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Premium Denim Jeans',1520,1600,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Denim_Jeans_ax3knb',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+<div class="product-card" data-category="denims" data-new="true">
+            <div class="badge-discount">-16%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/straight_fit_jeans_iqooyj" alt="Straight Fit Jeans ">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><span>(63)</span></div>
+                <h3> Straight Fit Jeans </h3>
+                <div class="price"><span class="curr-price">₹1,344</span><span class="orig-price">₹1,600</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Straight Fit Jeans',1344,1600,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/straight_fit_jeans_iqooyj',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Straight Fit Jeans',1344,1600,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/straight_fit_jeans_iqooyj',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="denims" data-new="true">
+            <div class="badge-discount">-6%</div>
+            <div class="img-container">
+                <img src="https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Light_Wash_Jeans_xanist" alt="Light Wash Jeans">
+                <i class="far fa-heart wishlist-icon-btn" onclick="toggleWishlist(this)"></i>
+            </div>
+            <div class="product-info">
+                <div class="product-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><span>(95)</span></div>
+                <h3> Light Wash Jeans</h3>
+                <div class="price"><span class="curr-price">₹1,410</span><span class="orig-price">₹1,500</span></div>
+                <div class="prod-btns">
+                    <button class="btn btn-sm btn-dark" onclick="openPopup('Light Wash Jeans',1410,1500,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Light_Wash_Jeans_xanist',false)">Add to Cart</button>
+                    <button class="btn btn-sm btn-gold" onclick="openPopup('Light Wash Jeans',1410,1500,'https://res.cloudinary.com/dn3waiq5c/image/upload/f_auto,q_auto/Light_Wash_Jeans_xanist',true)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="no-products" id="noProducts" style="display:none;">
+        <i class="fas fa-tshirt"></i>
+        <p>No products found in this category yet. Check back soon!</p>
+    </div>
+</section>
+
+<section class="features">
+    <div class="features-grid">
+        <div class="feature-item"><i class="fas fa-gem"></i><h4>Premium Fabric</h4></div>
+        <div class="feature-item"><i class="fas fa-tshirt"></i><h4>Trendy Designs</h4></div>
+        <div class="feature-item"><i class="fas fa-sliders-h"></i><h4>Comfortable Fit</h4></div>
+        <div class="feature-item"><i class="fas fa-tags"></i><h4>Affordable Pricing</h4></div>
+        <div class="feature-item"><i class="fas fa-shield-alt"></i><h4>Secure Shopping</h4></div>
+        <div class="feature-item"><i class="fas fa-shipping-fast"></i><h4>Fast Delivery</h4></div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="about-content">
+        <h2>About Noble Fit</h2>
+        <p>Noble Fit is a premium men's clothing brand dedicated to delivering stylish, comfortable, and high-quality fashion for modern men. Our mission is to provide fashionable apparel that combines elegance, comfort, and affordability.</p>
+    </div>
+</section>
+
+<section class="testimonials">
+    <div class="section-title"><h2>Customer Reviews</h2></div>
+    <div class="testimonial-grid">
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐•</div><p>"Excellent quality and fitting."</p><h5>– Rahul</h5></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐•</div><p>"Premium fabric and fast delivery."</p><h5>– Aman</h5></div>
+        <div class="review-card"><div class="stars">⭐⭐⭐⭐•</div><p>"Best clothing brand for men."</p><h5>– Karan</h5></div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Stay Updated</h2>
+    <p>Subscribe to get special offers and once-in-a-lifetime deals.</p>
+    <form class="subscribe-form" id="newsletterForm">
+        <input type="email" id="nl-email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-gold" id="newsletterBtn">Subscribe</button>
+    </form>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p><strong>Owner:</strong> Pratham Sharma</p>
+            <p><strong>Phone:</strong> +91 8968350522</p>
+            <div class="social-buttons">
+                <a href="https://wa.me/918968350522" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="contact-form">
+            <form id="contactForm">
+                <input type="text" id="ct-name" placeholder="Your Name" required>
+                <input type="email" id="ct-email" placeholder="Your Email" required>
+                <input type="tel" id="ct-phone" placeholder="Your Phone Number">
+                <textarea id="ct-message" placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit" class="btn btn-gold" id="contactBtn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-links">
+        <a href="#">Home</a><a href="#shop">Shop</a><a href="#about">About Us</a>
+        <a href="#contact">Contact Us</a><a href="#">Privacy Policy</a><a href="#">Return Policy</a>
+    </div>
+    <div class="footer-socials">
+        <a href="https://www.facebook.com/noblefitofficial" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/noblefit8968/" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/918968350522" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p class="copyright">&copy; 2026 Noble Fit. All Rights Reserved.<br>Designed for Noble Fit by Pratham Sharma.</p>
+</footer>
+
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+<div id="nfToast" class="nf-toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
